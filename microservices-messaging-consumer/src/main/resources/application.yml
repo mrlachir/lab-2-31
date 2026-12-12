@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: microservices-messaging-consumer
+  main:
+    web-application-type: none
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        default-requeue-rejected: false
+  datasource:
+    url: ${TP_MYSQL_URL:jdbc:mysql://127.0.0.1:3306/testdb?createDatabaseIfNotExist=true}
+    username: ${TP_MYSQL_USER:tp_rabbit}
+    password: ${TP_MYSQL_PASSWORD:tp-rabbit-local}
+  jpa:
+    hibernate:
+      ddl-auto: update

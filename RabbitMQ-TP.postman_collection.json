@@ -1,0 +1,163 @@
+{
+  "info": {
+    "name": "RabbitMQ TP - Mohammed Lachir",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Start both consumers and producers before sending these requests. Each complete run inserts three new MySQL rows."
+  },
+  "variable": [
+    {
+      "key": "messageBaseUrl",
+      "value": "http://localhost:8123"
+    },
+    {
+      "key": "userBaseUrl",
+      "value": "http://localhost:8081"
+    }
+  ],
+  "item": [
+    {
+      "name": "Publish JSON message",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Publication acknowledged by the endpoint\", function () { pm.expect(pm.response.text()).to.equal(\"Message Published\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Je suis Mohammed Lachir de 2ite\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{messageBaseUrl}}/publish"
+      },
+      "response": []
+    },
+    {
+      "name": "Publish user 1 - Mohammed Lachir",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Publication acknowledged by the endpoint\", function () { pm.expect(pm.response.text()).to.equal(\"User Published\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"1\",\n  \"userName\": \"Mohammed Lachir\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{userBaseUrl}}/api/produce"
+      },
+      "response": []
+    },
+    {
+      "name": "Publish user 2 - Salma Benali",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Publication acknowledged by the endpoint\", function () { pm.expect(pm.response.text()).to.equal(\"User Published\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"2\",\n  \"userName\": \"Salma Benali\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{userBaseUrl}}/api/produce"
+      },
+      "response": []
+    },
+    {
+      "name": "Publish user 3 - Youssef Amrani",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Publication acknowledged by the endpoint\", function () { pm.expect(pm.response.text()).to.equal(\"User Published\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"3\",\n  \"userName\": \"Youssef Amrani\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{userBaseUrl}}/api/produce"
+      },
+      "response": []
+    }
+  ]
+}
